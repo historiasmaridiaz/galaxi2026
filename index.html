@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#0a0206" />
+  <title>Quiéreme mientras se pueda mi amor · J &amp; K</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="access-locked">
+  <!-- Acceso previo a la experiencia -->
+  <section id="accessGate" class="access-gate" aria-labelledby="accessTitle">
+    <div class="access-sky" aria-hidden="true"></div>
+    <form id="accessForm" class="card access-card">
+      <div class="access-emblem" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><rect x="10" y="18" width="20" height="16" rx="5" stroke="currentColor" stroke-width="1.7"/><path d="M14 18v-5a6 6 0 0 1 12 0v5M20 24v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 7v6M1 10h6M35 5v6M32 8h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <p class="eyebrow">J &amp; K · 2026</p>
+      <h1 id="accessTitle">Para Kathy</h1>
+      <p class="access-desc">Introduce la clave para entrar a la galaxia.</p>
+      <label class="access-label" for="accessPassword">Clave de acceso</label>
+      <div class="access-field">
+        <input id="accessPassword" type="password" placeholder="Escribe la clave" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="accessError" />
+        <button id="accessShow" type="button" aria-pressed="false">Mostrar</button>
+      </div>
+      <p id="accessError" class="access-error" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn-primary access-submit">Ingresar <span aria-hidden="true">✦</span></button>
+    </form>
+  </section>
+  <div id="experience" inert aria-hidden="true">
+
+  <!-- ============ 1. PANTALLA DE INICIO ============ -->
+  <section id="intro" class="intro">
+    <div class="intro__glow"></div>
+    <div class="card intro__card">
+      <p id="introEyebrow" class="eyebrow"></p>
+      <div class="intro__photo"><img id="introImg" alt="" /></div>
+      <h1 id="introTitle" class="intro__title"></h1>
+      <p id="introSub" class="intro__sub"></p>
+      <button id="enterBtn" class="btn-primary" disabled>Cargando…</button>
+    </div>
+  </section>
+
+  <!-- ============ 2. TRANSICIÓN HIPERESPACIO ============ -->
+  <canvas id="warp" class="warp"></canvas>
+
+  <!-- ============ 3. GALAXIA 3D ============ -->
+  <div id="scene" class="scene"></div>
+
+  <div id="hint" class="hint"></div>
+
+  <!-- Botón para abrir la carta -->
+  <button id="letterBtn" class="letter-btn" aria-label="Leer la carta">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm1.8.2 7.2 5.6 7.2-5.6"/></svg>
+    <span>Carta</span>
+  </button>
+
+  <!-- Reproductor de música -->
+  <div id="player" class="player" aria-label="Reproductor de música">
+    <div id="playlist" class="playlist" aria-hidden="true">
+      <p class="playlist__head">Nuestras canciones</p>
+      <ol id="playlistItems"></ol>
+    </div>
+    <button id="plDisc" class="player__disc" aria-label="Pausar o reproducir">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11A4.8 4.8 0 0 1 12 7.4 4.8 4.8 0 0 1 20.5 10c0 5.7-8.5 11-8.5 11z"/></svg>
+      <span class="player__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <button id="plInfo" class="player__info" aria-label="Ver lista de canciones" aria-expanded="false">
+      <span class="player__title"><span id="plTitle"></span></span>
+      <span id="plArtist" class="player__artist"></span>
+    </button>
+    <div class="player__ctrls">
+      <button id="plPrev" aria-label="Canción anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button id="plPlay" class="player__play" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <button id="plNext" aria-label="Canción siguiente"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="player__bar"><span id="plBar"></span></div>
+  </div>
+  <audio id="music" preload="auto"></audio>
+
+  <!-- ============ 4. TARJETA DE RECUERDO ============ -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="card modal__card" role="dialog" aria-modal="true">
+      <span class="modal__heart">♥</span>
+      <div id="modalMedia" class="modal__media"></div>
+      <h2 id="modalTitle" class="modal__title"></h2>
+      <p id="modalText" class="modal__text"></p>
+      <div class="modal__nav">
+        <button id="prevMem" class="round-btn" aria-label="Recuerdo anterior">‹</button>
+        <button id="closeBtn" class="btn-outline">Volver <span>♥</span></button>
+        <button id="nextMem" class="round-btn" aria-label="Recuerdo siguiente">›</button>
+      </div>
+      <p id="modalCount" class="modal__count"></p>
+    </div>
+  </div>
+
+  <!-- ============ 5. LA CARTA ============ -->
+  <section id="letter" class="letter" aria-hidden="true">
+    <div class="letter__bar"><span id="letterProgress"></span></div>
+    <button id="letterClose" class="letter__close" aria-label="Volver a la galaxia">×</button>
+
+    <div id="letterScroll" class="letter__scroll">
+      <article class="paper">
+        <p class="eyebrow">Una carta para ti</p>
+
+        <div class="video-box">
+          <video id="letterVideo" controls playsinline preload="none" hidden></video>
+          <div id="videoPlaceholder" class="video-placeholder">
+            <img id="videoPoster" alt="" />
+            <span class="video-placeholder__play">▶</span>
+            <p id="videoLabel"></p>
+          </div>
+        </div>
+
+        <h2 id="letterTitle" class="paper__title"></h2>
+        <p id="letterTo" class="paper__to"></p>
+        <div class="ornament">✦ ♥ ✦</div>
+
+        <nav id="chapters" class="chapters" aria-label="Capítulos"></nav>
+
+        <div id="letterBody" class="paper__body"></div>
+
+        <p id="letterSign" class="paper__sign reveal"></p>
+
+        <button id="toFlowers" class="btn-primary">Un último detalle ♥</button>
+      </article>
+
+      <section id="flowers" class="flowers" hidden>
+        <p class="eyebrow">Un último detalle</p>
+        <h2 id="flowersTitle" class="flowers__title"></h2>
+        <p id="flowersText" class="flowers__text"></p>
+        <svg id="bouquet" viewBox="0 0 420 480" role="img" aria-label="Ramo animado de lirios y tulipanes rodeado de estrellas"></svg>
+        <p id="flowersNote" class="flowers__note"></p>
+        <p id="flowersSign" class="flowers__sign"></p>
+        <button id="backGalaxy" class="btn-outline">Volver a la galaxia <span>♥</span></button>
+      </section>
+    </div>
+  </section>
+
+  </div><!-- experience -->
+
+  <noscript><p class="noscript">Activa JavaScript para ver esta carta ♥</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/carta.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/access.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
